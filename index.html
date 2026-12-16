@@ -2592,6 +2592,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=perf
 
 async function start(){hud();requestAnimationFrame(t=>{last=t;frame(t);});
  if(DEV.touch&&!LS.getItem('econ_touch_hint')){LS.setItem('econ_touch_hint','1');setTimeout(()=>toast('Drag to move · pinch to zoom · two fingers to turn and tilt · tap anything to open it'),1200);}
+ /* hosted copy (e.g. GitHub Pages) with no economy server: skip the connection dialog and run as a free-roam city */
+ if(!MAP&&/^https?:$/.test(location.protocol)&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&!new URLSearchParams(location.search).get('server')){
+  ['#signBtn','#dashBtn','#ticker'].forEach(q=>{const e=$(q);if(e)e.style.display='none';});
+  setTimeout(()=>toast('Explore mode: orbit, zoom and click buildings and landmarks. The live economy needs its own server.'),1200);return;}
  if(!MAP){const c=$('#conn');$('#cAddr').value=BASE||location.origin;
   $('#cCmd').textContent=location.protocol==='file:'||BASE?'In the economy-engine folder run:  npm start\n(or  npm run lan  to also play from phones and tablets)':'Reload once the server is running.';
   $('#cForm').addEventListener('submit',ev=>{ev.preventDefault();const v=$('#cAddr').value.trim().replace(/\/+$/,'');if(!/^https?:\/\/[^\s/]+$/i.test(v)){$('#cAddr').focus();return;}
