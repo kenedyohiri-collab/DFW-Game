@@ -1,4 +1,4 @@
-# 🤠 Big D Tycoon
+# 🤠 Big Dallas Tycoon
 
 A playable low-poly 3D diorama of the Dallas–Fort Worth metroplex, styled like a tabletop economy board game.
 
